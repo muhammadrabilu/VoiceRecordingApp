@@ -71,11 +71,18 @@ fun FaceDetectionScreen(onBackClick: () -> Unit) {
                 faceCount = face
             })
 
+
+
+        FaceOvalOverlay(
+            modifier = Modifier.fillMaxSize(),
+            ovalColor = if (faceCount <= 0) Color.White else Color.Green,
+            oval = oval
+        )
         if (!faceInside) {
 
             Surface(
                 color = Color.White,
-                shape = RoundedCornerShape(50),
+                shape = RoundedCornerShape(16.dp),
                 modifier = Modifier
                     .align(Alignment.TopCenter)
                     .padding(16.dp)
@@ -89,11 +96,6 @@ fun FaceDetectionScreen(onBackClick: () -> Unit) {
             }
 
         }
-
-        FaceOvalOverlay(
-            modifier = Modifier.fillMaxSize(), oval = oval
-        )
-
 
     }
 
@@ -140,7 +142,7 @@ private fun FaceDetectionCamera(
 
 @Composable
 private fun FaceOvalOverlay(
-    modifier: Modifier = Modifier, oval: FaceOval
+    modifier: Modifier = Modifier, ovalColor: Color, oval: FaceOval
 ) {
 
     Canvas(modifier = modifier) {
@@ -158,7 +160,7 @@ private fun FaceOvalOverlay(
 
         // Oval border
         drawOval(
-            color = Color.White, style = Stroke(width = 4.dp.toPx()), topLeft = Offset(
+            color = ovalColor, style = Stroke(width = 4.dp.toPx()), topLeft = Offset(
                 oval.centerX - oval.radiusX, oval.centerY - oval.radiusY
             ), size = Size(oval.radiusX * 2, oval.radiusY * 2)
         )
